@@ -42,6 +42,7 @@ A script to "FIX" the lacking exif information in DNG files on Xiaomi Leica seri
 - [x] Redmi K70 Ultra 
 - [x] Xiaomi 15 / Pro
 - [x] Xiaomi 15 Ultra (25019PNF3C)
+- [x] Xiaomi 17 Ultra
 
 ----
 

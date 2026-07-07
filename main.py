@@ -36,6 +36,15 @@ MODEL_CONFIG = {
             25.1: "Xiaomi 15 Ultra Rear Super Telephoto Camera",
         }
     },
+    "Xiaomi 17 Ultra": {
+        "NAME": "Xiaomi 17 Ultra",
+        "LensMap": {
+            2.1: "Xiaomi 17 Ultra Rear UltraWide Camera",  # 14mm
+            8.7: "Xiaomi 17 Ultra Rear Wide Camera",  # 23mm
+            19.9: "Xiaomi 17 Ultra Rear Telephoto Camera",  # 75mm
+            26.5: "Xiaomi 17 Ultra Rear Super Telephoto Camera",  # 100mm
+        }
+    },
     "2304FPN6DC": {
         "NAME": "Xiaomi 13 Ultra",
         "LensMap": {
@@ -134,7 +143,7 @@ args = parse_arguments()
 
 # =============Config END=============
 
-basic_tags = ["EXIF:*", "EXIF:GPS*", "XMP:LensModel", "Composite:GPSPosition"]
+basic_tags = ["EXIF:*", "EXIF:GPS*", "IFD1:Make", "IFD1:Model", "XMP:LensModel", "Composite:GPSPosition"]
 
 
 class Stats:
@@ -209,8 +218,13 @@ def process():
             mainLogger.debug(jpg_exif_info)
             mainLogger.debug(dng_exif_info)
 
-            exif_model = jpg_exif_info["EXIF:Model"]
-            exif_focal = jpg_exif_info["EXIF:FocalLength"]
+            exif_model = jpg_exif_info.get("EXIF:Model") or jpg_exif_info.get("IFD1:Model") or dng_exif_info.get(
+                "EXIF:Model")
+            exif_make = jpg_exif_info.get("EXIF:Make") or jpg_exif_info.get("IFD1:Make") or dng_exif_info.get(
+                "EXIF:Make")
+            exif_focal = jpg_exif_info.get("EXIF:FocalLength")
+            if not exif_focal:
+                exif_focal = dng_exif_info.get("EXIF:FocalLength")
             rewrite_model = exif_model
             try:
                 # reading config related this photo's device
@@ -224,6 +238,8 @@ def process():
                         # 将元数据写入图片B，同时保持FileCreateDate和FileModifyDate不变，设置LensModel和Model
                         result_tag_map = {"EXIF:FocalLength": f"'{exif_focal}'", "XMP:LensModel": f"'{lens_model}'",
                                           "EXIF:Model": f"'{rewrite_model}'", "EXIF:ExifVersion": "0220"}
+                        if exif_make:
+                            result_tag_map["EXIF:Make"] = f"'{exif_make}'"
                         # EXIF:FNumber
                         copy_tags = ["EXIF:ApertureValue", "EXIF:FocalLengthIn35mmFormat", "EXIF:Flash",
                                      "EXIF:WhiteBalance", "EXIF:ISO", "EXIF:ShutterSpeedValue",
@@ -277,7 +293,7 @@ def process():
 
                         if SUPPORT_WINDOWS_PROPERTIES:
                             mainLogger.warning(f"{dng_filename}: add Microsoft Windows properties exif")
-                            result_tag_map["XMP-microsoft:LensManufacturer"] = dng_exif_info.get("EXIF:Make")
+                            result_tag_map["XMP-microsoft:LensManufacturer"] = exif_make
                             result_tag_map["XMP-microsoft:LensModel"] = lens_model
 
                         mainLogger.debug(result_tag_map)
