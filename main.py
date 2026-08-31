@@ -1,6 +1,7 @@
 import argparse
 import logging
 import os
+import re
 
 import exiftool
 from exiftool.exceptions import ExifToolExecuteError
@@ -17,7 +18,7 @@ def parse_arguments():
                         help='If specified, runs the script in dry run mode without applying any changes to the files.')
     parser.add_argument('--enable-model-rewrite', action='store_true', default=True,
                         help='Enables rewriting of device model codes to human-readable model names. For example, "Xiaomi 2304FPN6DC" to "Xiaomi 13 Ultra".')
-    parser.add_argument('--delete-trash-jpg', action='store_true', default=True,
+    parser.add_argument('--delete-trash-jpg', action='store_true', default=False,
                         help='Automatically deletes all companion JPG files of raw images after processing, excluding ultra-raw images.')
     parser.add_argument('--using-dng-original-exif', action='store_true', default=True,
                         help='Uses certain EXIF information from DNG files to enhance metadata accuracy.')
@@ -27,6 +28,15 @@ def parse_arguments():
 
 
 MODEL_CONFIG = {
+    "Xiaomi 17": {
+        "NAME": "Xiaomi 17",
+        "LensMap": {
+            # Derived from Xiaomi 17 companion JPG metadata (17 / 23 / 60 mm equivalent).
+            2.57: "Xiaomi 17 Rear UltraWide Camera",
+            6.62: "Xiaomi 17 Rear Wide Camera",
+            9.0: "Xiaomi 17 Rear Telephoto Camera",
+        }
+    },
     "Xiaomi 15 Ultra": {
         "NAME": "Xiaomi 15 Ultra",
         "LensMap": {
@@ -203,8 +213,12 @@ def process():
                 f"0;35m==============\033[0m")
             # 获取.dng文件的前缀
             prefix = dng_filename.split(".")[0]
-            # 拼接对应的.jpg文件的路径
+            # 拼接对应的.jpg文件的路径。Android 文件管理器在复制时会给
+            # DNG 加上 " (1)" 这类冲突后缀，而伴生 JPG 通常仍保留原名。
             jpg_full_path = os.path.join(JPG_DIR_PATH, prefix + ".jpg")
+            if not os.path.exists(jpg_full_path):
+                companion_prefix = re.sub(r" \(\d+\)$", "", prefix)
+                jpg_full_path = os.path.join(JPG_DIR_PATH, companion_prefix + ".jpg")
             dng_full_path = os.path.join(DNG_DIR_PATH, dng_filename)
 
             # check if companion jpg exist or not
@@ -225,6 +239,9 @@ def process():
             exif_focal = jpg_exif_info.get("EXIF:FocalLength")
             if not exif_focal:
                 exif_focal = dng_exif_info.get("EXIF:FocalLength")
+            # Prefer the EXIF version emitted by the companion JPG.  Older
+            # devices or files without this tag retain the previous default.
+            exif_version = jpg_exif_info.get("EXIF:ExifVersion", "0220")
             rewrite_model = exif_model
             try:
                 # reading config related this photo's device
@@ -236,10 +253,10 @@ def process():
                         mainLogger.debug(f"Model will be rewrote to {rewrite_model}")
                     try:
                         # 将元数据写入图片B，同时保持FileCreateDate和FileModifyDate不变，设置LensModel和Model
-                        result_tag_map = {"EXIF:FocalLength": f"'{exif_focal}'", "XMP:LensModel": f"'{lens_model}'",
-                                          "EXIF:Model": f"'{rewrite_model}'", "EXIF:ExifVersion": "0220"}
+                        result_tag_map = {"EXIF:FocalLength": exif_focal, "XMP:LensModel": lens_model,
+                                          "EXIF:Model": rewrite_model, "EXIF:ExifVersion": exif_version}
                         if exif_make:
-                            result_tag_map["EXIF:Make"] = f"'{exif_make}'"
+                            result_tag_map["EXIF:Make"] = exif_make
                         # EXIF:FNumber
                         copy_tags = ["EXIF:ApertureValue", "EXIF:FocalLengthIn35mmFormat", "EXIF:Flash",
                                      "EXIF:WhiteBalance", "EXIF:ISO", "EXIF:ShutterSpeedValue",

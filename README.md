@@ -2,6 +2,10 @@
 
 ![Lint Test](https://github.com/Angelkawaii2/XiaomiCameraExifFix/actions/workflows/python-package.yml/badge.svg)
 
+当前版本 / Current version: `0.15.260831`
+
+更新日志 / Changelog: [CHANGELOG.md](CHANGELOG.md)
+
 一个用于 “修复” 小米徕卡相机在专业模式下 DNG 文件缺少 exif 信息的脚本。      
 A script to "FIX" the lacking exif information in DNG files on Xiaomi Leica series cameras.
 
@@ -42,6 +46,7 @@ A script to "FIX" the lacking exif information in DNG files on Xiaomi Leica seri
 - [x] Redmi K70 Ultra 
 - [x] Xiaomi 15 / Pro
 - [x] Xiaomi 15 Ultra (25019PNF3C)
+- [x] Xiaomi 17
 - [x] Xiaomi 17 Ultra
 
 ----
@@ -68,6 +73,8 @@ A script to "FIX" the lacking exif information in DNG files on Xiaomi Leica seri
 - `--delete-trash-jpg`: 在处理后自动删除 raw 模式下的所有伴生 JPG 文件，不包括 ultraraw 。
 - `--using-dng-original-exif`: 使用 DNG 照片中已经存在的EXIF，而非JPG的。
 - `--support-windows-properties`: 在EXIF数据中添加对 Windows 属性的支持，增强与 Windows 高级照片功能的兼容性。
+
+脚本会从伴生 JPG 读取 `EXIF:ExifVersion` 并写入 DNG；如果 JPG 未包含该字段，则使用兼容默认值 `0220`。例如，已验证的 Xiaomi 17 样张使用 `Xiaomi 17` 作为机型名称，并在伴生 JPG 中记录 `ExifVersion=0230`。
 
 ### 示例 / Examples
 
