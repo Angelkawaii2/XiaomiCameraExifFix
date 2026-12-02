@@ -2,7 +2,7 @@
 
 ![Lint Test](https://github.com/Angelkawaii2/XiaomiCameraExifFix/actions/workflows/python-package.yml/badge.svg)
 
-当前版本 / Current version: `0.15.260831`
+当前版本 / Current version: `0.16.261202`
 
 更新日志 / Changelog: [CHANGELOG.md](CHANGELOG.md)
 
@@ -47,7 +47,13 @@ A script to "FIX" the lacking exif information in DNG files on Xiaomi Leica seri
 - [x] Xiaomi 15 / Pro
 - [x] Xiaomi 15 Ultra (25019PNF3C)
 - [x] Xiaomi 17
+- [x] Xiaomi 17 Max
 - [x] Xiaomi 17 Ultra
+- [x] Xiaomi 17T / Pro
+- [x] Xiaomi 18 Pro / Pro Max
+- [x] Xiaomi MIX Flip 2
+- [x] Xiaomi Civi 5 Pro
+- [x] REDMI K100 / Pro / Pro Max
 
 ----
 

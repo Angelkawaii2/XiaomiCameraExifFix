@@ -28,6 +28,86 @@ def parse_arguments():
 
 
 MODEL_CONFIG = {
+    "Xiaomi 18 Pro Max": {
+        "NAME": "Xiaomi 18 Pro Max",
+        "LensMap": {
+            2.57: "Xiaomi 18 Pro Max Rear UltraWide Camera",  # 17mm
+            6.62: "Xiaomi 18 Pro Max Rear Wide Camera",  # 23mm
+            17.1: "Xiaomi 18 Pro Max Rear Telephoto Camera",  # 75mm
+        }
+    },
+    "Xiaomi 18 Pro": {
+        "NAME": "Xiaomi 18 Pro",
+        "LensMap": {
+            2.57: "Xiaomi 18 Pro Rear UltraWide Camera",  # 17mm
+            6.62: "Xiaomi 18 Pro Rear Wide Camera",  # 23mm
+            17.1: "Xiaomi 18 Pro Rear Telephoto Camera",  # 75mm
+        }
+    },
+    "Xiaomi 17 Max": {
+        "NAME": "Xiaomi 17 Max",
+        "LensMap": {
+            2.57: "Xiaomi 17 Max Rear UltraWide Camera",  # 17mm
+            6.25: "Xiaomi 17 Max Rear Wide Camera",  # 23mm
+            13.3: "Xiaomi 17 Max Rear Telephoto Camera",  # 70mm
+        }
+    },
+    "Xiaomi 17T Pro": {
+        "NAME": "Xiaomi 17T Pro",
+        "LensMap": {
+            1.9: "Xiaomi 17T Pro Rear UltraWide Camera",  # 15mm
+            1.906: "Xiaomi 17T Pro Rear UltraWide Camera",  # 15mm
+            6.62: "Xiaomi 17T Pro Rear Wide Camera",  # 23mm
+            17.27: "Xiaomi 17T Pro Rear Super Telephoto Camera",  # 115mm
+        }
+    },
+    "Xiaomi 17T": {
+        "NAME": "Xiaomi 17T",
+        "LensMap": {
+            1.91: "Xiaomi 17T Rear UltraWide Camera",  # 15mm
+            5.35: "Xiaomi 17T Rear Wide Camera",  # 23mm
+            17.27: "Xiaomi 17T Rear Super Telephoto Camera",  # 115mm
+        }
+    },
+    "Xiaomi MIX Flip 2": {
+        "NAME": "Xiaomi MIX Flip 2",
+        "LensMap": {
+            2.16: "Xiaomi MIX Flip 2 Rear UltraWide Camera",  # 14mm
+            5.35: "Xiaomi MIX Flip 2 Rear Wide Camera",  # 23mm
+        }
+    },
+    "Xiaomi Civi 5 Pro": {
+        "NAME": "Xiaomi Civi 5 Pro",
+        "LensMap": {
+            1.9: "Xiaomi Civi 5 Pro Rear UltraWide Camera",  # 15mm
+            1.906: "Xiaomi Civi 5 Pro Rear UltraWide Camera",  # 15mm
+            5.85: "Xiaomi Civi 5 Pro Rear Wide Camera",  # 25mm
+            9.0: "Xiaomi Civi 5 Pro Rear Telephoto Camera",  # 60mm
+        }
+    },
+    "REDMI K100 Pro Max": {
+        "NAME": "REDMI K100 Pro Max",
+        "LensMap": {
+            2.56: "REDMI K100 Pro Max Rear UltraWide Camera",  # 17mm
+            5.84: "REDMI K100 Pro Max Rear Wide Camera",  # 24mm
+            17.27: "REDMI K100 Pro Max Rear Super Telephoto Camera",  # 120mm
+        }
+    },
+    "REDMI K100 Pro": {
+        "NAME": "REDMI K100 Pro",
+        "LensMap": {
+            1.67: "REDMI K100 Pro Rear UltraWide Camera",  # 15mm
+            5.84: "REDMI K100 Pro Rear Wide Camera",  # 24mm
+            9.0: "REDMI K100 Pro Rear Telephoto Camera",  # 60mm
+        }
+    },
+    "REDMI K100": {
+        "NAME": "REDMI K100",
+        "LensMap": {
+            1.65: "REDMI K100 Rear UltraWide Camera",  # 15mm
+            5.85: "REDMI K100 Rear Wide Camera",  # 24mm
+        }
+    },
     "Xiaomi 17": {
         "NAME": "Xiaomi 17",
         "LensMap": {
