@@ -2,6 +2,10 @@
 
 本日志根据提交历史整理。修改源码的发布使用 `0.X.YYMMDD` 格式；仅更新 README、许可证或持续集成配置的提交不单独分配版本号。
 
+## 0.17.261213 — 2026-12-13
+
+- 新增经过样张验证的 `Xiaomi 18` 配置，补充 17 mm 超广角、23 mm 广角和 75 mm 长焦的镜头映射。
+
 ## 0.16.261202 — 2026-12-02
 
 - 新增经过样张验证的 10 款新机型配置及镜头映射：`Xiaomi 18 Pro`、`Xiaomi 18 Pro Max`、`Xiaomi 17 Max`、`Xiaomi 17T`、`Xiaomi 17T Pro`、`Xiaomi MIX Flip 2`、`Xiaomi Civi 5 Pro`、`REDMI K100`、`REDMI K100 Pro`、`REDMI K100 Pro Max`。
@@ -90,6 +94,10 @@
 # Changelog
 
 This changelog is reconstructed from the commit history. Releases that modify source code use the `0.X.YYMMDD` format. README, license, and continuous-integration-only changes do not receive standalone version numbers.
+
+## 0.17.261213 — 2026-12-13
+
+- Added a sample-verified `Xiaomi 18` profile with lens mappings for the 17 mm ultra-wide, 23 mm wide, and 75 mm telephoto cameras.
 
 ## 0.16.261202 — 2026-12-02
 

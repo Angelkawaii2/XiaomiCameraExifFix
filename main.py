@@ -44,6 +44,14 @@ MODEL_CONFIG = {
             17.1: "Xiaomi 18 Pro Rear Telephoto Camera",  # 75mm
         }
     },
+    "Xiaomi 18": {
+        "NAME": "Xiaomi 18",
+        "LensMap": {
+            2.57: "Xiaomi 18 Rear UltraWide Camera",  # 17mm
+            6.62: "Xiaomi 18 Rear Wide Camera",  # 23mm
+            17.04: "Xiaomi 18 Rear Telephoto Camera",  # 75mm
+        }
+    },
     "Xiaomi 17 Max": {
         "NAME": "Xiaomi 17 Max",
         "LensMap": {
